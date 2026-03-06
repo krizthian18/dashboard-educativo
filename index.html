@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  🏫 DASHBOARD EDUCATIVO
+  I.E. Juan Guerrero Quimper — Keisy Miranda Casqui
+  ============================================================
+
+  ESTRUCTURA DE ARCHIVOS DEL PROYECTO:
+  ├── index.html          ← Esta página (el esqueleto)
+  ├── css/
+  │   ├── variables.css   ← Colores y fuentes base
+  │   ├── layout.css      ← Sidebar, topbar y estructura
+  │   ├── components.css  ← Botones, tablas, cards, badges
+  │   └── views.css       ← Estilos de cada sección/página
+  ├── js/
+  │   ├── db.js           ← Base de datos local (localStorage)
+  │   ├── helpers.js      ← Funciones de ayuda reutilizables
+  │   ├── router.js       ← Navegación entre vistas
+  │   ├── components.js   ← Piezas de interfaz reutilizables
+  │   ├── views/
+  │   │   ├── login.js
+  │   │   ├── dashboard.js
+  │   │   ├── alumnos.js
+  │   │   ├── notas.js
+  │   │   ├── asistencia.js
+  │   │   ├── configuracion.js
+  │   │   ├── reportes.js
+  │   │   └── anos.js
+  │   └── app.js          ← Director principal (arranca todo)
+  └── database/
+      └── schema.sql      ← Estructura de base de datos MySQL
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Educativo — I.E. Juan Guerrero Quimper</title>
+  <meta name="description" content="Sistema de gestión educativa para la docente Keisy Miranda Casqui" />
+
+  <!-- ✅ Fuentes de Google (Playfair Display + DM Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ✅ Hojas de estilo (CSS) — en orden de dependencia -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/views.css" />
+</head>
+<body>
+
+  <!--
+    ┌──────────────────────────────────────────────────────────┐
+    │  PANTALLA DE LOGIN                                       │
+    │  Se muestra al entrar. Se oculta al iniciar sesión.      │
+    └──────────────────────────────────────────────────────────┘
+  -->
+  <div id="login-page" class="login-page">
+    <div class="login-bg-circles">
+      <span style="width:300px;height:300px;top:-100px;right:-80px"></span>
+      <span style="width:200px;height:200px;bottom:50px;left:-60px"></span>
+      <span style="width:150px;height:150px;top:40%;left:30%"></span>
+    </div>
+    <div class="login-card">
+      <div class="login-header">
+        <span class="school-icon-big">🏫</span>
+        <h1>I.E. Juan Guerrero Quimper</h1>
+        <p>Sistema de Gestión Educativa</p>
+      </div>
+      <div class="login-form">
+        <div class="form-group">
+          <label>👤 Usuario</label>
+          <input type="text" id="login-user" placeholder="keisy.miranda" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>🔒 Contraseña</label>
+          <input type="password" id="login-pass" placeholder="••••" autocomplete="current-password" />
+        </div>
+        <button class="login-btn" onclick="App.login()">Ingresar al Sistema →</button>
+        <div id="login-error" class="login-error hidden"></div>
+      </div>
+      <div class="login-footer">
+        Docente: <span>Keisy Miranda Casqui</span>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    ┌──────────────────────────────────────────────────────────┐
+    │  APLICACIÓN PRINCIPAL                                    │
+    │  Se muestra solo cuando el usuario inició sesión.        │
+    └──────────────────────────────────────────────────────────┘
+  -->
+  <div id="app-layout" class="app-layout hidden">
+
+    <!-- ═══ SIDEBAR: Barra de navegación izquierda ═══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="school-icon-big">🏫</span>
+        <h2>Juan Guerrero<br/>Quimper</h2>
+        <p>Keisy Miranda Casqui</p>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard"    onclick="Router.go('dashboard')">
+          <span class="icon">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="alumnos"     onclick="Router.go('alumnos')">
+          <span class="icon">👨‍🎓</span> Alumnos
+        </button>
+        <button class="nav-item" data-view="notas"       onclick="Router.go('notas')">
+          <span class="icon">📝</span> Notas
+        </button>
+        <button class="nav-item" data-view="asistencia"  onclick="Router.go('asistencia')">
+          <span class="icon">📅</span> Asistencia
+        </button>
+        <button class="nav-item" data-view="configuracion" onclick="Router.go('configuracion')">
+          <span class="icon">⚙️</span> Configuración
+        </button>
+        <button class="nav-item" data-view="reportes"    onclick="Router.go('reportes')">
+          <span class="icon">📄</span> Reportes
+        </button>
+        <button class="nav-item" data-view="anos"        onclick="Router.go('anos')">
+          <span class="icon">🗂️</span> Años / Secciones
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="App.logout()">🚪 Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- ═══ CONTENIDO PRINCIPAL ═══ -->
+    <div class="main-content">
+
+      <!-- TOPBAR: Año académico + chips de secciones -->
+      <header class="topbar">
+        <div class="topbar-row1">
+          <div class="topbar-title">
+            <h1>🏫 I.E. Juan Guerrero Quimper</h1>
+            <p>Docente: Keisy Miranda Casqui</p>
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="year-selector">
+            <label>📅 Año académico:</label>
+            <select id="year-select" onchange="App.cambiarAno(this.value)">
+              <option value="">— Seleccionar —</option>
+            </select>
+          </div>
+          <!-- Botón hamburguesa para móvil -->
+          <button class="hamburger" onclick="App.toggleSidebar()" title="Menú">☰</button>
+        </div>
+        <div class="topbar-row2" id="chips-container">
+          <span class="text-muted">Selecciona un año para ver las secciones</span>
+        </div>
+      </header>
+
+      <!-- ÁREA DE PÁGINA: Aquí se inyecta cada vista -->
+      <main class="page-area" id="page-area">
+        <!-- Las vistas se renderizan aquí dinámicamente -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL GLOBAL (para formularios emergentes) ═══ -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="Modal.cerrar(event)">
+    <div class="modal" id="modal-content">
+      <!-- El contenido del modal se inyecta dinámicamente -->
+    </div>
+  </div>
+
+  <!-- ═══ TOAST / NOTIFICACIONES ═══ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!--
+    ✅ SCRIPTS JavaScript — cargados en orden correcto
+    (primero las herramientas, luego las vistas, luego el director)
+  -->
+  <script src="js/db.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/components.js"></script>
+
+  <!-- Vistas individuales -->
+  <script src="js/views/login.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/alumnos.js"></script>
+  <script src="js/views/notas.js"></script>
+  <script src="js/views/asistencia.js"></script>
+  <script src="js/views/configuracion.js"></script>
+  <script src="js/views/reportes.js"></script>
+  <script src="js/views/anos.js"></script>
+
+  <!-- Director principal -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

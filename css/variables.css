@@ -1,0 +1,102 @@
+/*
+  ============================================================
+  variables.css — Colores, fuentes y tokens de diseño
+  ============================================================
+  Aquí viven TODOS los colores y tamaños del sistema.
+  Si quieres cambiar un color, solo lo cambias aquí
+  y se actualiza en TODO el proyecto automáticamente.
+  (Como cambiar el color favorito en una sola cajita de pinturas)
+  ============================================================
+*/
+
+:root {
+  /* ─── PALETA DE COLORES ─── */
+  --navy:    #1a2744;   /* Azul marino oscuro (menú lateral) */
+  --navy2:   #1e3160;   /* Azul marino medio */
+  --gold:    #c9a84c;   /* Dorado principal */
+  --gold2:   #e8c96a;   /* Dorado claro */
+  --cream:   #faf8f3;   /* Crema (fondo general) */
+  --cream2:  #f0ece0;   /* Crema más oscuro (bordes) */
+  --white:   #ffffff;
+  --text:    #2c3e50;   /* Texto principal */
+  --muted:   #7f8c8d;   /* Texto secundario (gris) */
+
+  /* ─── COLORES DE ESTADO ─── */
+  --danger:  #e74c3c;   /* Rojo — error, eliminar */
+  --success: #27ae60;   /* Verde — aprobado, correcto */
+  --warn:    #f39c12;   /* Naranja — advertencia */
+  --info:    #2980b9;   /* Azul — información */
+
+  /* ─── COLORES DE NOTAS ─── */
+  --nota-c:    #e74c3c;  /* C = En inicio (rojo) */
+  --nota-c-bg: #fdecea;
+  --nota-b:    #b7770d;  /* B = En proceso (amarillo) */
+  --nota-b-bg: #fef9e7;
+  --nota-a:    #1a7a41;  /* A = Logro esperado (verde) */
+  --nota-a-bg: #e8f8ef;
+  --nota-ad:   #117a65;  /* AD = Logro destacado (verde intenso) */
+  --nota-ad-bg:#d5f5e3;
+
+  /* ─── LAYOUT ─── */
+  --sidebar-w:    240px;   /* Ancho del menú lateral */
+  --topbar-h:     96px;    /* Alto de la barra superior */
+  --radius-sm:    8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+  --radius-full:  9999px;
+
+  /* ─── SOMBRAS ─── */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.15);
+  --shadow-xl:  0 20px 60px rgba(0,0,0,0.25);
+
+  /* ─── TRANSICIONES ─── */
+  --transition: all 0.2s ease;
+
+  /* ─── FUENTES ─── */
+  --font-title: 'Playfair Display', Georgia, serif;   /* Títulos elegantes */
+  --font-body:  'DM Sans', system-ui, sans-serif;     /* Texto del sistema */
+}
+
+/* ─── RESET BÁSICO ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCROLLBAR ELEGANTE ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+
+/* ─── UTILIDADES GLOBALES ─── */
+.hidden      { display: none !important; }
+.text-muted  { color: var(--muted); font-size: 0.82rem; }
+.text-center { text-align: center; }
+.flex-center { display: flex; align-items: center; gap: 8px; }
+.divider     { height: 1px; background: var(--cream2); margin: 16px 0; }
+
+/* ─── ANIMACIÓN DE ENTRADA ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+
+@keyframes slideIn {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
